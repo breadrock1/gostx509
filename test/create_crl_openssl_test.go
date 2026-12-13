@@ -105,6 +105,10 @@ func requireOpenSSLGOST(t *testing.T) {
 	// Some builds (e.g. macOS LibreSSL) print the configuration error but still
 	// exit with status 0, so the output must be inspected as well.
 	if err != nil || bytes.Contains(out, []byte("failed to load configuration")) {
+		if os.Getenv("GOST_REQUIRE_OPENSSL") == "1" {
+			t.Fatalf("OpenSSL with GOST support is required: %v: %s", err, out)
+		}
+
 		t.Skipf("OpenSSL with GOST support is not available: %v: %s", err, out)
 	}
 }
