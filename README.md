@@ -67,6 +67,30 @@ All creation functions take an options struct. Signing requires a
 | `gostcert.ParseCertificateRequest(der)`                                       | Parse a PKCS#10 request                      |
 | `(*gostcert.CertificateRequest).Verify()`                                     | Verify a request's self-signature            |
 
+## Examples
+
+Runnable examples live in `examples/`. The four newest ones generate ephemeral
+GOST keys, need no external files and run from the repository root:
+
+```sh
+go run ./examples/create_certificate_chain   # self-signed CA -> leaf, AKI/SKI checks
+go run ./examples/create_and_verify_crl      # CRL with reasons, Verify, IsRevoked
+go run ./examples/create_and_verify_csr      # PKCS#10 with extensionRequest, Verify
+go run ./examples/inspect_certificate        # standard fields, extensions, GOST fields
+go run ./examples/parse_cert                 # parse gost and standard certificates
+```
+
+`inspect_certificate` accepts `-in path.der`; by default it reads the RFC 9215
+reference vector.
+
+The older `examples/create_self_signed_cert` and `examples/parse_cert` read key
+and DER files relative to their own directory, so run them from there:
+
+```sh
+cd examples/create_self_signed_cert && go run .
+cd examples/parse_cert && go run .
+```
+
 ### Parse a certificate
 
 ```go
