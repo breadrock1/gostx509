@@ -17,7 +17,7 @@ Development of this project initially began in a fork of the repository [github.
 
 There is no pure-Go GOST certificate issuer under a permissive license:
 alternatives are AGPL, cgo over OpenSSL, or carry encoding defects.
-`go-gostcrypto` deliberately stops at parsing and verification, so `gostcert`
+`go-gostcrypto` deliberately stops at parsing and verification, so `gostx509`
 covers the issuance, CRL and PKCS#10 side.
 
 ## Features
@@ -47,7 +47,7 @@ fuzzing.
 ## Install
 
 ```sh
-go get github.com/breadrock1/gostcert
+go get github.com/breadrock1/gostx509
 ```
 
 ## Usage
@@ -57,15 +57,15 @@ All creation functions take an options struct. Signing requires a
 
 | Function                                                                      | Purpose                                      |
 |-------------------------------------------------------------------------------|----------------------------------------------|
-| `gostcert.CreateCertificate(*options.CreateCertificateOptions)`               | Issue a self-signed or CA-issued certificate |
-| `gostcert.ParseCertificate(der)`                                              | Parse a certificate                          |
-| `gostcert.CreateCRL(*options.CreateCRLOptions)`                               | Create and sign a CRL                        |
-| `gostcert.ParseCRL(der)`                                                      | Parse a CRL                                  |
-| `(*gostcert.CRL).Verify(issuer)`                                              | Verify the CRL signature and issuer          |
-| `(*gostcert.CRL).IsRevoked(serial)`                                           | Look up a serial number in a CRL             |
-| `gostcert.CreateCertificateRequest(*options.CreateCertificateRequestOptions)` | Create and sign a PKCS#10 request            |
-| `gostcert.ParseCertificateRequest(der)`                                       | Parse a PKCS#10 request                      |
-| `(*gostcert.CertificateRequest).Verify()`                                     | Verify a request's self-signature            |
+| `gostx509.CreateCertificate(*options.CreateCertificateOptions)`               | Issue a self-signed or CA-issued certificate |
+| `gostx509.ParseCertificate(der)`                                              | Parse a certificate                          |
+| `gostx509.CreateCRL(*options.CreateCRLOptions)`                               | Create and sign a CRL                        |
+| `gostx509.ParseCRL(der)`                                                      | Parse a CRL                                  |
+| `(*gostx509.CRL).Verify(issuer)`                                              | Verify the CRL signature and issuer          |
+| `(*gostx509.CRL).IsRevoked(serial)`                                           | Look up a serial number in a CRL             |
+| `gostx509.CreateCertificateRequest(*options.CreateCertificateRequestOptions)` | Create and sign a PKCS#10 request            |
+| `gostx509.ParseCertificateRequest(der)`                                       | Parse a PKCS#10 request                      |
+| `(*gostx509.CertificateRequest).Verify()`                                     | Verify a request's self-signature            |
 
 ## Examples
 
@@ -99,7 +99,7 @@ if err != nil {
     log.Fatal(err)
 }
 
-cert, err := gostcert.ParseCertificate(der)
+cert, err := gostx509.ParseCertificate(der)
 if err != nil {
     log.Fatal(err)
 }
@@ -151,7 +151,7 @@ receives a little-endian digest, and `Public` (when used) returns
 ### Issue a self-signed certificate
 
 ```go
-cert, err := gostcert.CreateCertificate(&options.CreateCertificateOptions{
+cert, err := gostx509.CreateCertificate(&options.CreateCertificateOptions{
     SerialNumber: big.NewInt(1),
     TTL:          365 * 24 * time.Hour,
     IsCA:         true,
@@ -187,7 +187,7 @@ Set `Issuer.ParentCertificate`; the parent's subject becomes the issuer name,
 and its `SubjectKeyId` becomes the child's AuthorityKeyIdentifier.
 
 ```go
-leaf, err := gostcert.CreateCertificate(&options.CreateCertificateOptions{
+leaf, err := gostx509.CreateCertificate(&options.CreateCertificateOptions{
     SerialNumber: big.NewInt(2),
     TTL:          90 * 24 * time.Hour,
     KeyUsage:     x509.KeyUsageDigitalSignature,
@@ -205,7 +205,7 @@ leaf, err := gostcert.CreateCertificate(&options.CreateCertificateOptions{
 
 ```go
 reason := 1 // keyCompromise
-crl, err := gostcert.CreateCRL(&options.CreateCRLOptions{
+crl, err := gostx509.CreateCRL(&options.CreateCRLOptions{
     Issuer: options.IssuerOptions{
         RandReader:        rand.Reader,
         Signer:            caSigner,
@@ -243,7 +243,7 @@ certificate.
 ### Create and verify a PKCS#10 request
 
 ```go
-csr, err := gostcert.CreateCertificateRequest(&options.CreateCertificateRequestOptions{
+csr, err := gostx509.CreateCertificateRequest(&options.CreateCertificateRequestOptions{
     Subject: options.SubjectOptions{
         Information: options.SubjetInformationOptions{
             CommonName:   "Example Leaf",
@@ -276,7 +276,7 @@ fmt.Println(csr.Subject.CommonName, csr.RawTBS != nil)
 Requested extensions are encoded as a PKCS#9 `extensionRequest` attribute:
 
 ```go
-csr, err := gostcert.CreateCertificateRequest(&options.CreateCertificateRequestOptions{
+csr, err := gostx509.CreateCertificateRequest(&options.CreateCertificateRequestOptions{
     Subject: leafSubject,
     Signer:  options.SignerOptions{RandReader: rand.Reader, Signer: leafSigner, SignAlgorithm: gost.AlgoR341012_256},
     RequestedExtensions: []pkix.Extension{
@@ -314,7 +314,7 @@ field, as required by RFC 9215.
 ## Project layout
 
 ```
-gostcert/
+gostx509/
   doc.go                  — package documentation
   gostcert.go             — Certificate wrapper and GOST field accessors
   create.go               — CreateCertificate

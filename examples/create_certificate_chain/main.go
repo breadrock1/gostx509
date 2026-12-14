@@ -32,7 +32,7 @@ func main() {
 		log.Fatalf("generate CA key: %v", err)
 	}
 
-	ca, err := gostcert.CreateCertificate(&options.CreateCertificateOptions{
+	ca, err := gostx509.CreateCertificate(&options.CreateCertificateOptions{
 		SerialNumber:      big.NewInt(1),
 		TTL:               365 * 24 * time.Hour,
 		IsCA:              true,
@@ -65,7 +65,7 @@ func main() {
 		log.Fatalf("generate leaf key: %v", err)
 	}
 
-	leaf, err := gostcert.CreateCertificate(&options.CreateCertificateOptions{
+	leaf, err := gostx509.CreateCertificate(&options.CreateCertificateOptions{
 		SerialNumber: big.NewInt(2),
 		TTL:          90 * 24 * time.Hour,
 		IsCA:         false,
@@ -118,7 +118,7 @@ func main() {
 	fmt.Println("AuthorityKeyId matches CA SubjectKeyId: true")
 }
 
-func printCertificate(cert *gostcert.Certificate) {
+func printCertificate(cert *gostx509.Certificate) {
 	std := cert.StdCertificate()
 
 	fmt.Printf("  subject:             %s\n", std.Subject)

@@ -1,4 +1,4 @@
-package gostcert
+package gostx509
 
 import (
 	"bytes"
@@ -111,19 +111,19 @@ func CreateCRL(opts *options.CreateCRLOptions) (*CRL, error) {
 func ParseCRL(der []byte) (*CRL, error) {
 	parsed, err := internal.ParseCertificateList(der)
 	if err != nil {
-		return nil, fmt.Errorf("gostcert: parse CRL: %w", err)
+		return nil, fmt.Errorf("gostx509: parse CRL: %w", err)
 	}
 
 	number, err := parseCRLNumber(parsed.Extensions)
 	if err != nil {
-		return nil, fmt.Errorf("gostcert: parse CRL: %w", err)
+		return nil, fmt.Errorf("gostx509: parse CRL: %w", err)
 	}
 
 	revoked := make([]RevokedCertificate, 0, len(parsed.Revoked))
 	for _, entry := range parsed.Revoked {
 		reason, reasonErr := parseReasonCode(entry.Extensions)
 		if reasonErr != nil {
-			return nil, fmt.Errorf("gostcert: parse CRL: %w", reasonErr)
+			return nil, fmt.Errorf("gostx509: parse CRL: %w", reasonErr)
 		}
 
 		revoked = append(revoked, RevokedCertificate{

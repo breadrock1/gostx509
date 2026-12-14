@@ -14,7 +14,7 @@ import (
 )
 
 // ParsedCRL is the internal representation of a parsed CRL. It deliberately
-// carries only raw/typed fields; the public gostcert.CRL layers on accessors
+// carries only raw/typed fields; the public gostx509.CRL layers on accessors
 // and higher-level helpers.
 type ParsedCRL struct {
 	Raw                   []byte

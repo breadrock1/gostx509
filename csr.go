@@ -1,4 +1,4 @@
-package gostcert
+package gostx509
 
 import (
 	"crypto/x509/pkix"
@@ -108,7 +108,7 @@ func CreateCertificateRequest(opts *options.CreateCertificateRequestOptions) (*C
 func ParseCertificateRequest(der []byte) (*CertificateRequest, error) {
 	parsed, err := internal.ParseCertificateRequest(der)
 	if err != nil {
-		return nil, fmt.Errorf("gostcert: parse certificate request: %w", err)
+		return nil, fmt.Errorf("gostx509: parse certificate request: %w", err)
 	}
 
 	attributes := make([]Attribute, 0, len(parsed.Attributes))

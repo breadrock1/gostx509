@@ -32,7 +32,7 @@ func TestOpenSSL_ParsesOurCSR(t *testing.T) {
 	signer, err := internal.BuildSigner(curveOID, privRaw)
 	require.NoError(t, err)
 
-	csr, err := gostcert.CreateCertificateRequest(&options.CreateCertificateRequestOptions{
+	csr, err := gostx509.CreateCertificateRequest(&options.CreateCertificateRequestOptions{
 		Subject: options.SubjectOptions{
 			Information: options.SubjetInformationOptions{
 				CommonName:   "OpenSSL CSR",

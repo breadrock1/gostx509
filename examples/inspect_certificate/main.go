@@ -1,5 +1,5 @@
 // Command inspect_certificate parses a DER certificate and prints its standard
-// fields, every extension, and the GOST-specific values exposed by gostcert.
+// fields, every extension, and the GOST-specific values exposed by gost cert.
 package main
 
 import (
@@ -22,7 +22,7 @@ func main() {
 		log.Fatalf("inspect certificate: %v", err)
 	}
 
-	cert, err := gostcert.ParseCertificate(der)
+	cert, err := gostx509.ParseCertificate(der)
 	if err != nil {
 		log.Fatalf("inspect certificate: %v", err)
 	}

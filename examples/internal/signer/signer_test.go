@@ -20,7 +20,7 @@ func TestGenerateSignVerify(t *testing.T) {
 	require.NoError(t, err)
 
 	// The signer contract receives the digest as a little-endian integer.
-	digest := reverse(gostcrypto.Streebog256([]byte("gostcert example signer")))
+	digest := reverse(gostcrypto.Streebog256([]byte("gostx509 example signer")))
 
 	sig, err := s.Sign(rand.Reader, digest, nil)
 	require.NoError(t, err)

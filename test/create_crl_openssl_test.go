@@ -38,7 +38,7 @@ func TestOpenSSL_ParsesOurCRL(t *testing.T) {
 	signer, err := internal.BuildSigner(curveOID, privRaw)
 	require.NoError(t, err)
 
-	ca, err := gostcert.CreateCertificate(&options.CreateCertificateOptions{
+	ca, err := gostx509.CreateCertificate(&options.CreateCertificateOptions{
 		SerialNumber: big.NewInt(1),
 		TTL:          24 * time.Hour,
 		IsCA:         true,
@@ -63,7 +63,7 @@ func TestOpenSSL_ParsesOurCRL(t *testing.T) {
 	})
 	require.NoError(t, err)
 
-	crl, err := gostcert.CreateCRL(&options.CreateCRLOptions{
+	crl, err := gostx509.CreateCRL(&options.CreateCRLOptions{
 		Issuer: options.IssuerOptions{
 			RandReader:        rand.Reader,
 			Signer:            signer,

@@ -1,4 +1,4 @@
-package gostcert
+package gostx509
 
 import (
 	"crypto/x509"
@@ -26,7 +26,7 @@ type Certificate struct {
 // The returned value contains all standard X.509 fields (Subject, Issuer,
 // NotBefore, NotAfter, SerialNumber, etc.) parsed from the DER blob.
 // GOST-specific fields (IsGOST, GOSTAlgo, SigGOSTAlgo, PubKeyRaw) are
-// accessible only through the gostcert.Certificate wrapper.
+// accessible only through the gostx509.Certificate wrapper.
 func (c *Certificate) StdCertificate() *x509.Certificate {
 	return c.cert.Stdlib
 }

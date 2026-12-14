@@ -60,7 +60,7 @@ func main() {
 		},
 	}
 
-	cert, err := gostcert.CreateCertificate(opts)
+	cert, err := gostx509.CreateCertificate(opts)
 	if err != nil {
 		log.Fatalf("failed to parse test der file: %v", err)
 	}

@@ -41,7 +41,7 @@ func main() {
 		log.Fatalf("encode challengePassword: %v", err)
 	}
 
-	csr, err := gostcert.CreateCertificateRequest(&options.CreateCertificateRequestOptions{
+	csr, err := gostx509.CreateCertificateRequest(&options.CreateCertificateRequestOptions{
 		Subject: options.SubjectOptions{
 			Information: options.SubjetInformationOptions{
 				CommonName:   "Example Leaf",
@@ -104,7 +104,7 @@ func main() {
 		log.Fatalf("attributes %v must contain both challengePassword and extensionRequest", attributeOIDs)
 	}
 
-	reparsed, err := gostcert.ParseCertificateRequest(csr.Raw)
+	reparsed, err := gostx509.ParseCertificateRequest(csr.Raw)
 	if err != nil {
 		log.Fatalf("re-parse certificate request: %v", err)
 	}

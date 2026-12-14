@@ -17,7 +17,7 @@ func main() {
 		log.Fatalf("failed to read test der file: %v", err)
 	}
 
-	cert, err := gostcert.ParseCertificate(derBytes)
+	cert, err := gostx509.ParseCertificate(derBytes)
 	if err != nil {
 		log.Fatalf("failed to parse test der file: %v", err)
 	}

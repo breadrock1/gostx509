@@ -1,4 +1,4 @@
-package gostcert
+package gostx509
 
 import (
 	"os"

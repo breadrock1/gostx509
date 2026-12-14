@@ -1,6 +1,6 @@
 # Test Certificates
 
-This directory contains test resources for parsing GOST certificates using the `gostcert` library.
+This directory contains test resources for parsing GOST certificates using the `gostx509` library.
 
 ## Files
 
@@ -64,7 +64,7 @@ gost-certs req -engine gost \
 
 ### 4. Exporting to DER Format
 
-The `gostcert` library expects DER-encoded input. Convert PEM to DER:
+The `gostx509` library expects DER-encoded input. Convert PEM to DER:
 
 ```bash
 gost-certs x509 -in mycert.pem -inform PEM \
@@ -95,7 +95,7 @@ gost-certs x509 -in certificate.der -inform DER -text -noout | grep -E "Signatur
 
 ## Notes
 
-- The `gostcert` library parses only DER format. PEM files (`cert.pem`) are kept for easy viewing and conversion.
+- The `gostx509` library parses only DER format. PEM files (`cert.pem`) are kept for easy viewing and conversion.
 - The test certificate is signed with GOST R 34.11-2012 (256-bit) + GOST R 34.10-2001 algorithms.
-- The private key (`private_key.pem`) is not used in `gostcert` tests — it is only needed for generating new certificates.
+- The private key (`private_key.pem`) is not used in `gostx509` tests — it is only needed for generating new certificates.
 - To work with OpenSSL on macOS, you may need to install OpenSSL via Homebrew (`brew install openssl`) — the system version of LibreSSL does not support the GOST engine.

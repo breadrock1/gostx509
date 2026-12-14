@@ -31,7 +31,7 @@ func main() {
 		log.Fatalf("generate CA key: %v", err)
 	}
 
-	ca, err := gostcert.CreateCertificate(&options.CreateCertificateOptions{
+	ca, err := gostx509.CreateCertificate(&options.CreateCertificateOptions{
 		SerialNumber: big.NewInt(1),
 		TTL:          365 * 24 * time.Hour,
 		IsCA:         true,
@@ -62,7 +62,7 @@ func main() {
 	keyCompromise := reasonKeyCompromise
 	superseded := reasonSuperseded
 
-	crl, err := gostcert.CreateCRL(&options.CreateCRLOptions{
+	crl, err := gostx509.CreateCRL(&options.CreateCRLOptions{
 		Issuer: options.IssuerOptions{
 			RandReader:        rand.Reader,
 			Signer:            caSigner,
@@ -102,7 +102,7 @@ func main() {
 		log.Fatalf("serial 99 must not be present in the CRL")
 	}
 
-	reparsed, err := gostcert.ParseCRL(crl.Raw)
+	reparsed, err := gostx509.ParseCRL(crl.Raw)
 	if err != nil {
 		log.Fatalf("re-parse CRL: %v", err)
 	}

@@ -95,7 +95,7 @@ func TestCreateCertificate_ReproducesOpenSSL(t *testing.T) {
 			der, err := os.ReadFile(testCase.derPath)
 			require.NoError(t, err, "read reference certificate")
 
-			ref, err := gostcert.ParseCertificate(der)
+			ref, err := gostx509.ParseCertificate(der)
 			require.NoError(t, err, "parse reference certificate")
 
 			std := ref.StdCertificate()
@@ -131,11 +131,11 @@ func TestCreateCertificate_ReproducesOpenSSL(t *testing.T) {
 				},
 			}
 
-			gostCert, err := gostcert.CreateCertificate(opts)
+			ourCert, err := gostx509.CreateCertificate(opts)
 			require.NoError(t, err, "create certificate")
 
 			refParts := splitCertificate(t, der)
-			ourParts := splitCertificate(t, gostCert.GetRawCertificate())
+			ourParts := splitCertificate(t, ourCert.GetRawCertificate())
 
 			// 1) Every deterministic TBS field (except extensions and the SPKI,
 			// which are compared structurally below) must be byte-identical to

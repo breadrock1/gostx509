@@ -1,4 +1,4 @@
-package gostcert
+package gostx509
 
 import (
 	"fmt"
@@ -12,13 +12,13 @@ import (
 // The function delegates to x509gost.ParseCertificate which handles both GOST
 // and non-GOST certificates transparently.
 func ParseCertificate(der []byte) (*Certificate, error) {
-	gostCert, err := x509gost.ParseCertificate(der)
+	parsed, err := x509gost.ParseCertificate(der)
 	if err != nil {
-		return nil, fmt.Errorf("gostcert: parse: %w", err)
+		return nil, fmt.Errorf("gostx509: parse: %w", err)
 	}
 
 	cert := &Certificate{
-		cert: gostCert,
+		cert: parsed,
 	}
 
 	return cert, nil
